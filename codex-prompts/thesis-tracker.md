@@ -1,5 +1,5 @@
 ---
-description: "AI Berkshire slash entry for 投资论文追踪：买入后的纪律系统."
+description: "AI Berkshire slash entry for 投資仮説トラッカー：購入後の規律を維持する仕組み."
 argument-hint: $ARGUMENTS
 ---
 
