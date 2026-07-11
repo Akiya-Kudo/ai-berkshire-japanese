@@ -5,7 +5,8 @@ Official sources:
 - EDINET API v2: https://api.edinet-fsa.go.jp/api/v2
 - J-Quants official client: https://github.com/J-Quants/jquants-api-client-python
 
-Credentials are read from EDINET_API_KEY and JQUANTS_API_KEY only.
+Credentials are read from EDINET_API_KEY and JQUANTS_API_KEY. A project-local
+.env.local file is loaded automatically when present and is gitignored.
 """
 
 from __future__ import annotations
@@ -24,12 +25,31 @@ from typing import Any
 
 EDINET_BASE = "https://api.edinet-fsa.go.jp/api/v2"
 EDINET_FORMATS = {"xbrl": 1, "pdf": 2, "csv": 5}
+PROJECT_ENV_FILE = Path(__file__).resolve().parents[1] / ".env.local"
+
+
+def load_project_env() -> None:
+    """Load simple KEY=VALUE lines from the gitignored project-local env file."""
+    if not PROJECT_ENV_FILE.exists():
+        return
+
+    for raw_line in PROJECT_ENV_FILE.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
 
 
 def require_env(name: str) -> str:
     value = os.environ.get(name)
     if not value:
-        raise SystemExit(f"Missing {name}. Set it in the environment; never commit API keys.")
+        raise SystemExit(
+            f"Missing {name}. Set it in .env.local or the environment; never commit API keys."
+        )
     return value
 
 
@@ -145,6 +165,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
+    load_project_env()
     args = build_parser().parse_args()
     args.func(args)
 

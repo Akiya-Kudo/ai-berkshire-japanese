@@ -24,6 +24,19 @@ class JapanDataTest(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "Missing EDINET_API_KEY"):
                 japan_data.require_env("EDINET_API_KEY")
 
+    def test_project_local_env_loads_without_overriding_shell_environment(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            env_file = Path(temp_dir) / ".env.local"
+            env_file.write_text(
+                "# local only\nEDINET_API_KEY=from-file\nJQUANTS_API_KEY='jquants-file'\n",
+                encoding="utf-8",
+            )
+            with mock.patch.object(japan_data, "PROJECT_ENV_FILE", env_file):
+                with mock.patch.dict(os.environ, {"EDINET_API_KEY": "from-shell"}, clear=True):
+                    japan_data.load_project_env()
+                    self.assertEqual(os.environ["EDINET_API_KEY"], "from-shell")
+                    self.assertEqual(os.environ["JQUANTS_API_KEY"], "jquants-file")
+
     def test_edinet_list_filters_security_and_document_type(self) -> None:
         payload = {
             "results": [

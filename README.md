@@ -697,6 +697,7 @@ REM 可选：安装 Codex slash prompts
 **设计原则**：所有计算使用 Python `decimal.Decimal`（精确十进制），非 `float`（浮点近似）。`0.1 + 0.2 = 0.3` 在金融场景中不允许失败。
 
 日本市场的EDINET/J-Quants数据获取使用`tools/japan_data.py`。API Key只从环境变量读取，不写入仓库。
+如需在项目内管理，复制`.env.example`为`.env.local`并填写；`.env.local`已被Git忽略，工具会自动读取。
 
 ---
 

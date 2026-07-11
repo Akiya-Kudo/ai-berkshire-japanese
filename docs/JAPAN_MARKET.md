@@ -50,12 +50,15 @@
 ## 工具
 
 ```bash
-export EDINET_API_KEY='...'
+# Copy once. .env.local is ignored by Git.
+cp .env.example .env.local
+
+# Edit .env.local and set EDINET_API_KEY / JQUANTS_API_KEY.
+# japan_data.py loads it automatically from the project root.
 python3 tools/japan_data.py edinet-list --date 2026-06-25 --sec-code 7203
 python3 tools/japan_data.py edinet-download --doc-id S100XXXX --format pdf --output /tmp/report.pdf
 
 pip install jquants-api-client
-export JQUANTS_API_KEY='...'
 python3 tools/japan_data.py jquants-master --code 72030
 python3 tools/japan_data.py jquants-prices --code 72030 --from-date 2026-01-01 --to-date 2026-06-30
 python3 tools/japan_data.py jquants-financials --code 72030
