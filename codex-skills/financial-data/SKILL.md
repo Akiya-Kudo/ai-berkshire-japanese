@@ -65,7 +65,7 @@ python3 tools/japan_data.py edinet-list --date 2026-06-25 --sec-code 7203
 # 下载EDINET原始PDF / XBRL ZIP / CSV ZIP
 python3 tools/japan_data.py edinet-download --doc-id S100XXXX --format pdf --output /tmp/S100XXXX.pdf
 
-# J-Quants上场标的一览、日线、财务摘要（需安装官方客户端）
+# J-Quants上市标的一览、日线、财务摘要（需安装官方客户端）
 python3 tools/japan_data.py jquants-master --code 72030
 python3 tools/japan_data.py jquants-prices --code 72030 --from-date 2026-01-01 --to-date 2026-06-30
 python3 tools/japan_data.py jquants-financials --code 72030
