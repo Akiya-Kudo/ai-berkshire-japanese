@@ -1,5 +1,5 @@
 ---
-description: "AI Berkshire slash entry for 财务数据获取与交叉验证规范."
+description: "AI Berkshire slash entry for 財務データの取得とクロスチェック基準."
 argument-hint: $ARGUMENTS
 ---
 
