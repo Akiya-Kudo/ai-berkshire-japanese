@@ -1,69 +1,56 @@
-# AI Berkshire Codex Guide
+# AI Berkshire Codexガイド
 
-This repository contains investment research workflows, reports, and shared
-validation tools. Keep compatibility with both Claude Code and Codex users.
+このリポジトリには、投資調査ワークフロー、レポート、共通検証ツールが含まれます。
+Claude CodeとCodexの両方との互換性を維持してください。
 
-## Project Layout
+## プロジェクト構成
 
-- `skills/*.md`: Claude Code slash-command source files.
-- `codex-skills/*/SKILL.md`: Codex skill packages. Most are generated from
-  `skills/*.md`; Codex-only hand-written packages are allowed when clearly
-  marked and no same-named `skills/*.md` source exists.
-- `codex-prompts/*.md`: generated Codex custom prompts for slash-command
-  style entry points. These are a compatibility layer; skills remain preferred.
-- `tools/*.py`: shared financial validation and data tools used by both systems.
-- `reports/`: research outputs. Do not rewrite unrelated reports while changing
-  tooling or skills.
-- `scripts/sync-codex-skills.py`: regenerates Codex skills from `skills/*.md`.
-- `scripts/install-codex-skills.sh` / `scripts/install-codex-skills.bat`:
-  installs Codex skills locally.
-- `scripts/install-codex-prompts.sh` / `scripts/install-codex-prompts.bat`:
-  installs generated Codex slash prompts locally.
-- `scripts/install-claude-commands.sh` / `scripts/install-claude-commands.bat`:
-  installs Claude Code commands locally.
+- `skills/*.md`：Claude Codeスラッシュコマンドの正本
+- `codex-skills/*/SKILL.md`：Codex Skillパッケージ。大半は`skills/*.md`から生成
+- `codex-prompts/*.md`：生成されたCodexカスタムプロンプト。Skillを優先し、互換レイヤーとして使用
+- `tools/*.py`：両環境で使用する財務検証・データツール
+- `reports/`：調査出力
+- `scripts/sync-codex-skills.py`：`skills/*.md`からCodex Skillを再生成
+- `scripts/install-codex-skills.sh` / `.bat`：Codex Skillをローカルへインストール
+- `scripts/install-codex-prompts.sh` / `.bat`：Codexスラッシュプロンプトをローカルへインストール
+- `scripts/install-claude-commands.sh` / `.bat`：Claude Codeコマンドをローカルへインストール
 
-## Compatibility Rules
+## 互換性ルール
 
-- Treat `skills/*.md` as the canonical workflow source.
-- After changing any file in `skills/`, run:
-  `python3 scripts/sync-codex-skills.py`
-- If slash prompt compatibility is needed, also run:
-  `python3 scripts/sync-codex-prompts.py`
-- Do not manually edit generated `codex-skills/*/SKILL.md` unless also updating
-  the corresponding source in `skills/`.
-- For Codex-only hand-written packages under `codex-skills/`, keep them clearly
-  marked as Codex-only and do not create a same-named `skills/*.md` file unless
-  intentionally adopting the workflow for Claude Code too.
-- Keep tool paths compatible with the documented checkout path:
-  `~/ai-berkshire/tools/...`
-- Keep `CLAUDE.md` for Claude Code behavior and this `AGENTS.md` for Codex
-  behavior.
+- `skills/*.md`をワークフローの正本として扱う
+- `skills/`を変更した後は`python3 scripts/sync-codex-skills.py`を実行する
+- スラッシュプロンプトの互換性が必要な場合は`python3 scripts/sync-codex-prompts.py`も実行する
+- 対応する`skills/*.md`を更新せず、生成済みの`codex-skills/*/SKILL.md`を手動編集しない
+- Codex専用Skillは、その旨を明示し、同名の`skills/*.md`を意図せず作成しない
+- ツールパスは文書化されたチェックアウト先`~/ai-berkshire/tools/...`との互換性を保つ
+- Claude Code向けの動作は`CLAUDE.md`、Codex向けの動作はこのファイルに記載する
 
-## Research Quality Rules
+## 調査品質ルール
 
-- Before starting any research, run the `date` command to confirm today's
-  date. Treat that date as the baseline for "latest" data (prices, market cap,
-  most recent filings), and state the data cutoff date in the report header.
-  Never assume the current date from training data.
-- Financial data must come from at least two independent sources when the skill
-  requires verification.
-- Use exact arithmetic tools for market cap, valuation, cross-source checks, and
-  scenario analysis:
+- 調査開始前に`date`を実行し、当日の日付を確認する。その日を最新の株価、時価総額、
+  開示資料の基準日とし、レポートのヘッダーにデータ基準日を記載する
+- Skillが検証を要求する場合、財務データは独立した2つ以上の情報源で確認する
+- 時価総額、バリュエーション、情報源間照合、シナリオ分析には厳密計算ツールを使用する：
   `python3 tools/financial_rigor.py ...`
-- Use report audit tooling before treating generated research as publishable:
+- 公開可能なレポートとして扱う前に監査ツールを使用する：
   `python3 tools/report_audit.py ...`
-- Clearly label low-confidence conclusions, incomplete data, and source gaps.
-- This project is for learning and research, not investment advice.
+- 信頼度の低い結論、不完全なデータ、情報源の不足を明示する
+- 本プロジェクトは学習・研究用であり、投資助言ではない
 
-## Editing Rules
+## 日本語化ルール
 
-- Preserve existing report files unless the task specifically asks to change
-  them.
-- Keep changes scoped to the requested skill, tool, script, or documentation.
-- Before finishing a skill/tool change, run the relevant syntax or generation
-  check. For compatibility changes, run:
-  `python3 scripts/sync-codex-skills.py`
-- To verify generated Codex artifacts are current without rewriting files, run:
+- 中国語で記載された内容は、まとまりごとに日本語化する
+- 中国市場固有の制度、税制、企業、数値、情報源は、翻訳だけを目的とする変更では改変しない
+- 数値、日付、銘柄コード、URL、コマンド、ファイル参照を維持する
+- `skills/`を日本語化した場合は生成物を同期し、正本と生成物を同じコミットに含める
+- 日本語化は機能群またはレポート群ごとにコミットを分ける
+
+## 編集ルール
+
+- 計画した日本語化の対象外にあるレポートは変更しない
+- 変更範囲を依頼されたSkill、ツール、スクリプト、文書、または翻訳対象群に限定する
+- Skillまたはツールの変更前に、関連する構文・生成チェックを実行する
+- 生成済みCodex成果物を変更せず確認する場合は次を実行する：
   `python3 scripts/sync-codex-skills.py --check`
-  and, when slash prompts are relevant:
+- スラッシュプロンプトも対象なら次を実行する：
   `python3 scripts/sync-codex-prompts.py --check`

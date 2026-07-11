@@ -1,111 +1,109 @@
-# AI Berkshire — 项目指令
+# AI Berkshire プロジェクト指示
 
-## 项目概述
+## プロジェクト概要
 
-基于 Claude Code 的价值投资研究 Skill 合集。四大师框架：巴菲特、芒格、段永平、李录。
-GitHub: xbtlin/ai-berkshire
+Claude CodeとCodexで利用できる、バリュー投資調査Skillのコレクションです。
+バフェット、マンガー、段永平、李録の4つの方法論を分析フレームワークに使用します。
 
-## 项目结构
+派生元：https://github.com/xbtlin/ai-berkshire
+日本語ローカライズ版：https://github.com/Akiya-Kudo/ai-berkshire
 
+## プロジェクト構成
+
+```text
+skills/          - 投資調査Skillの定義。~/.claude/commands/へインストールして使用
+codex-skills/    - skills/から生成されるCodex Skill
+tools/           - financial_rigor.pyなどの補助・厳密計算ツール
+reports/         - 投資調査レポートの出力先
+assets/          - 画像などの静的素材
 ```
-skills/          — 投研 Skill 定义（.md），复制到 ~/.claude/commands/ 使用
-tools/           — 辅助工具（financial_rigor.py 精确计算）
-reports/         — 投资研究报告输出
-assets/          — 图片等静态资源
-```
 
-## 报告目录结构
+## レポートのディレクトリ構成
 
-所有报告按**公司名**建文件夹，公司相关的所有报告放在对应文件夹内：
+企業別レポートは会社名のフォルダにまとめ、業界・テーマ横断レポートは
+`reports/`直下に配置します。
 
-```
+```text
 reports/
-├── AI产业研究/              — AI产业链全景研究（置顶）
+├── AI产业研究/
 │   ├── AI五层蛋糕-产业全景研究-20260605.md
 │   └── AI五层蛋糕-公众号-20260605.md
-├── 腾讯/                    — 腾讯所有研究报告
+├── 腾讯/
 │   ├── 腾讯-research-20260408.md
 │   ├── 腾讯-earnings-2025Q4.md
 │   ├── 腾讯-management-20260409.md
 │   └── 腾讯-thesis.md
-├── 拼多多/                  — 拼多多所有研究报告
-├── 泡泡玛特/                — 泡泡玛特所有研究报告
-├── 核电-industry-20260409.md — 行业报告放根目录
-├── AI算力-funnel-20260509.md  — 漏斗筛选报告放根目录
-├── AI-轮动判断-20260509.md    — 主题级综合判断报告放根目录
-├── portfolio-latest.md       — 组合报告放根目录
-└── 多公司对比-checklist-20260408.md — 多公司报告放根目录
+├── 拼多多/
+├── 泡泡玛特/
+├── 核电-industry-20260409.md
+├── AI算力-funnel-20260509.md
+├── AI-轮动判断-20260509.md
+├── portfolio-latest.md
+└── 多公司对比-checklist-20260408.md
 ```
 
-## 报告命名规范
+既存の中国語ファイル名は参照切れを避けるため、ファイル名を日本語化する段階まで維持します。
 
-| Skill | 文件命名格式 | 示例 |
-|------|---------|------|
-| /investment-team | `{公司名}/` 目录内含4个视角+最终报告 | `reports/拼多多/最终报告.md` |
-| /investment-research | `{公司名}-research-{YYYYMMDD}.md` | `reports/腾讯/腾讯-research-20260408.md` |
-| /investment-checklist | `{公司名}-checklist-{YYYYMMDD}.md` | `reports/腾讯/腾讯-checklist-20260408.md` |
-| /industry-research | `{行业名}-industry-{YYYYMMDD}.md`（根目录） | `reports/核电-industry-20260409.md` |
-| /industry-funnel | `{行业名}-funnel-{YYYYMMDD}.md`（根目录） | `reports/AI算力-funnel-20260509.md` |
-| /private-company-research | `{公司名}-private-{YYYYMMDD}.md` | `reports/字节跳动/字节跳动-private-20260408.md` |
-| /earnings-review | `{公司名}-earnings-{期间}.md` | `reports/腾讯/腾讯-earnings-2025Q4.md` |
-| /earnings-team | `{公司名}/` 目录内含4个大师视角+研究底稿+公众号文章+读者评审 | `reports/腾讯/腾讯-earnings-2025Q4.md`（公众号定稿） |
-| /thesis-tracker | `{公司名}-thesis.md`（长期维护） | `reports/腾讯/腾讯-thesis.md` |
-| /portfolio-review | `portfolio-latest.md`（根目录，持续更新） | `reports/portfolio-latest.md` |
-| /management-deep-dive | `{公司名}-management-{YYYYMMDD}.md` | `reports/腾讯/腾讯-management-20260409.md` |
+## レポート命名規則
 
-## /investment-team 文件结构
+| Skill | ファイル名 | 例 |
+|---|---|---|
+| `/investment-team` | `{会社名}/`内に4つの視点と最終レポート | `reports/拼多多/最终报告.md` |
+| `/investment-research` | `{会社名}-research-{YYYYMMDD}.md` | `reports/腾讯/腾讯-research-20260408.md` |
+| `/investment-checklist` | `{会社名}-checklist-{YYYYMMDD}.md` | `reports/腾讯/腾讯-checklist-20260408.md` |
+| `/industry-research` | `{業界名}-industry-{YYYYMMDD}.md` | `reports/核电-industry-20260409.md` |
+| `/industry-funnel` | `{業界名}-funnel-{YYYYMMDD}.md` | `reports/AI算力-funnel-20260509.md` |
+| `/private-company-research` | `{会社名}-private-{YYYYMMDD}.md` | `reports/字节跳动/字节跳动-private-20260408.md` |
+| `/earnings-review` | `{会社名}-earnings-{期間}.md` | `reports/腾讯/腾讯-earnings-2025Q4.md` |
+| `/earnings-team` | `{会社名}/`内に4つの視点、調査草稿、記事、読者レビュー | `reports/腾讯/腾讯-earnings-2025Q4.md` |
+| `/thesis-tracker` | `{会社名}-thesis.md` | `reports/腾讯/腾讯-thesis.md` |
+| `/portfolio-review` | `portfolio-latest.md` | `reports/portfolio-latest.md` |
+| `/management-deep-dive` | `{会社名}-management-{YYYYMMDD}.md` | `reports/腾讯/腾讯-management-20260409.md` |
 
-```
-reports/{公司名}/
-├── README.md                         — 研究框架概览+核心结论
+## `/investment-team`のファイル構成
+
+```text
+reports/{会社名}/
+├── README.md
 ├── 01-商业模式分析-段永平视角.md
 ├── 02-财务估值分析-巴菲特视角.md
 ├── 03-行业竞争分析-芒格视角.md
 ├── 04-风险管理层评估-李录视角.md
-└── 最终报告.md                       — Team Lead 综合报告
+└── 最终报告.md
 ```
 
-## 投研分析核心原则（最高优先级）
+## 投資調査の基本原則
 
-- **客观、客观、客观**——所有投研分析必须基于事实和数据，严禁主观臆断
-- 严格区分"事实"与"观点"：事实用数据支撑，观点必须明确标注为"观点"或"推测"
-- **不预设立场**：不预设看多或看空，先摆数据、再推逻辑、最后得结论。结论必须从数据中自然推出
-- 禁止使用"我认为"、"我觉得"、"显然"等主观表述，改用"数据显示"、"证据表明"、"根据XX来源"
-- **呈现正反两面**：每个核心判断都必须附带反面论据（"但另一方面..."），让读者自己权衡
-- 对不确定的事情诚实说"不确定"或"数据不足"，不要用推测填充确定性
-- 所有skill（investment-team、investment-research、earnings-review等）在执行时都必须遵守以上原则
+- すべての分析を事実とデータに基づかせ、主観的な憶測を避ける
+- 事実と見解を明確に区別し、見解または推測にはその旨を表示する
+- 強気・弱気の立場を先に決めず、データ、論理、結論の順に示す
+- 「私は思う」「明らかだ」ではなく、「データによると」「証拠は」「情報源によると」と記述する
+- 各主要判断に反対材料を添え、読者が比較できるようにする
+- 不確かな事項は「不確実」または「データ不足」と明記する
+- すべてのSkillでこの原則を適用する
 
-## 报告语言与风格
+## レポートの言語と文体
 
-- 所有报告使用**中文**
-- 风格：直接、犀利、不说废话
-- 数据必须标注来源，关键数据至少2个来源交叉验证
-- 估计值必须注明"估计"
-- 评分使用★符号（★1-5），不含半星
-- 穿插巴菲特/芒格/段永平/李录的语录点评
+- 新規レポートと日本語化済みレポートは日本語で記述する
+- 簡潔で直接的な文体を使用する
+- データには情報源を付け、重要データは2つ以上の情報源で照合する
+- 推定値には「推定」と表示する
+- 評価には星1個から5個を使用し、半星は使用しない
+- 必要に応じてバフェット、マンガー、段永平、李録の発言を引用する
 
-## GitHub 操作
+## GitHub操作
 
-- 本地克隆路径：`~/ai-berkshire/`
-- 远程仓库：`https://github.com/xbtlin/ai-berkshire.git`
-- 推送前先 `git pull --rebase origin main`（远程经常有新提交）
-- commit message 用中文，描述清楚改了什么
-- 不要推送中间过程文件（如 data_collection.md），只推最终报告
+- 標準チェックアウト先：`~/ai-berkshire/`
+- 派生版リモート：`https://github.com/Akiya-Kudo/ai-berkshire.git`
+- 原版リモート：`https://github.com/xbtlin/ai-berkshire.git`
+- コミットメッセージは日本語で、変更内容を明確に記述する
+- データ収集途中の一時ファイルはコミットしない
+- ユーザーの明示的な依頼なしにpushしない
 
-## 常用命令
+## 注意事項
 
-```bash
-# 推送报告到GitHub
-cd ~/ai-berkshire
-git add reports/xxx.md
-git commit -m "添加xxx报告"
-git pull --rebase origin main
-git push origin main
-```
-
-## 注意事项
-
-- 市值必须手算校验：股价 × 总股本，与报告市值对比
-- 货币单位要明确（港币/人民币/美元），防止混淆
-- PE/ROE等指标用 tools/financial_rigor.py 精确计算
-- 报告写完后主动询问是否推送到GitHub
+- 時価総額は株価と発行済株式数から検算し、公表値と比較する
+- 香港ドル、人民元、米ドルなど通貨単位を明記する
+- PER、ROEなどは`tools/financial_rigor.py`で厳密に計算する
+- レポート完成後は`tools/report_audit.py`による監査を行う
+- 日本語化では、中国市場固有の制度や数値を変更せず、言語だけを移行する
