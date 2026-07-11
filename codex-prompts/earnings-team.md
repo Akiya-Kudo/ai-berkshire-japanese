@@ -1,5 +1,5 @@
 ---
-description: "AI Berkshire slash entry for 财报精读团队：四大师并行解读 + 公众号发布."
+description: "AI Berkshire slash entry for 決算精読チーム：4人の投資家による並列分析とWeChat記事公開."
 argument-hint: $ARGUMENTS
 ---
 
