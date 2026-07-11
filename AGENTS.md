@@ -47,6 +47,9 @@ validation tools. Keep compatibility with both Claude Code and Codex users.
   Never assume the current date from training data.
 - Financial data must come from at least two independent sources when the skill
   requires verification.
+- For Japanese equities, use EDINET for statutory filings, TDnet/company IR for
+  timely disclosures, and J-Quants as a market/financial cross-check. Keep
+  J-GAAP, IFRS, and US-GAAP metrics separate and follow `docs/JAPAN_MARKET.md`.
 - Use exact arithmetic tools for market cap, valuation, cross-source checks, and
   scenario analysis:
   `python3 tools/financial_rigor.py ...`
@@ -54,6 +57,8 @@ validation tools. Keep compatibility with both Claude Code and Codex users.
   `python3 tools/report_audit.py ...`
 - Clearly label low-confidence conclusions, incomplete data, and source gaps.
 - This project is for learning and research, not investment advice.
+- Tax references are contextual only. Re-check current NTA/FSA guidance before
+  using them because account type and taxpayer circumstances change outcomes.
 
 ## Editing Rules
 

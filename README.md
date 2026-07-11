@@ -10,6 +10,8 @@
 
 **AI Berkshire** 是一套同时兼容 Claude Code 与 Codex 的投资研究 Skill 合集，将巴菲特、芒格、段永平、李录四位价值投资大师的方法论系统化、结构化，通过 AI Agent 实现专业级投资研究。
 
+除美股、港股和中国A股外，本仓库也支持日本上市公司研究：法定披露使用金融厅EDINET，及时披露使用JPX TDnet，行情与财务摘要可使用J-Quants。详见 [`docs/JAPAN_MARKET.md`](docs/JAPAN_MARKET.md)。
+
 一个人 + Claude Code / Codex = 一个投研团队。
 
 > 📮 **仓库是全量框架，公众号是精选。** 真正值得深研的公司，加上报告之外我自己的判断与取舍，都在微信公众号「**复利炼丹炉**」——[扫码关注 ↓](#精选研究首发于公众号)
@@ -217,6 +219,21 @@ AI Berkshire 确保：**同样的输入 → 结构一致、深度一致的输出
 | [`/dyp-ask`](skills/dyp-ask.md) | 段永平问答 | 以段永平的方式思考任何问题——商业、投资、人生 |
 | [`/financial-data`](skills/financial-data.md) | 财务数据获取与交叉验证规范 | 确保关键数据来自2个独立来源，误差>1%告警 |
 | [`/wechat-article`](skills/wechat-article.md) | 微信公众号文章 | 作者、编辑、读者三Agent协作，产出可发布文章 |
+
+---
+
+### 日本市场支持
+
+```bash
+# EDINET法定披露（需要EDINET_API_KEY）
+python3 tools/japan_data.py edinet-list --date 2026-06-25 --sec-code 7203
+
+# J-Quants行情/财务（需要官方客户端和JQUANTS_API_KEY）
+python3 tools/japan_data.py jquants-prices \
+  --code 72030 --from-date 2026-01-01 --to-date 2026-06-30
+```
+
+日本股研究应区分EDINET法定披露、TDnet及时披露和公司IR资料，并区分J-GAAP、IFRS与US-GAAP。日本市场数据源、2024年后的披露制度、个人投资者税制注意事项见 [`docs/JAPAN_MARKET.md`](docs/JAPAN_MARKET.md)。
 
 ---
 
@@ -678,6 +695,8 @@ REM 可选：安装 Codex slash prompts
 | **精确计算器** | `calc` | 任意财务表达式精确计算，替代LLM心算 |
 
 **设计原则**：所有计算使用 Python `decimal.Decimal`（精确十进制），非 `float`（浮点近似）。`0.1 + 0.2 = 0.3` 在金融场景中不允许失败。
+
+日本市场的EDINET/J-Quants数据获取使用`tools/japan_data.py`。API Key只从环境变量读取，不写入仓库。
 
 ---
 
