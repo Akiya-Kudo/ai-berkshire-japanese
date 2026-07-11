@@ -1,5 +1,5 @@
 ---
-description: "AI Berkshire slash entry for 财报精读：一手资料深度解读."
+description: "AI Berkshire slash entry for 決算精読：一次資料の詳細分析."
 argument-hint: $ARGUMENTS
 ---
 
