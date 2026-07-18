@@ -12,7 +12,8 @@ Requires Python >= 3.7.
     python3 tools/report_audit.py extract --report reports/xxx.md
 
   Step 2 — Claude 对抽检清单中的每个数据点，从可靠信源（macrotrends/
-            stockanalysis/aastocks/eastmoney）取数，填入 fetched_value
+            stockanalysis/aastocks/eastmoney，或日本股的EDINET/TDnet/J-Quants）
+            取数，填入 fetched_value
 
   Step 3 — 输入核验结果，输出准出/打回判决：
     python3 tools/report_audit.py verdict --results '[...]'
@@ -476,6 +477,7 @@ def main():
         print('  美股：macrotrends.net（主）+ stockanalysis.com（副）')
         print('  港股：aastocks.com（主）+ macrotrends ADR（副）')
         print('  A股： eastmoney.com（主）+ cninfo.com.cn（副）')
+        print('  日本股：EDINET/TDnet/公司IR（一手）+ J-Quants（交叉验证）')
         print()
 
         if not args.dry_run:

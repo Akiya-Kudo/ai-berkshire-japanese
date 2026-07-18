@@ -44,6 +44,33 @@ This skill is generated from `skills/financial-data.md` so Claude Code and Codex
 | 1（主） | **东方财富** | eastmoney.com → 搜股票代码 → 财务报表 | 直接访问 |
 | 2（副） | **巨潮资讯** | cninfo.com.cn | 原始年报/季报PDF |
 
+### 日本股（东京证券交易所 Prime / Standard / Growth）
+
+| 优先级 | 来源 | URL | 获取方式 |
+|--------|------|-----|---------|
+| 法定一手 | **EDINET（金融厅）** | disclosure2.edinet-fsa.go.jp | 有价证券报告书、半期报告书、临时报告书；API v2 需要 `EDINET_API_KEY` |
+| 及时一手 | **TDnet（JPX）** | jpx.co.jp/listing/disclosure/ | 决算短信、业绩预测修正、分红、回购及其他及时披露 |
+| 市场/财务数据 | **J-Quants API（JPX总研）** | jpx-jquants.com | 上市标的、复权日线、决算摘要；API v2 需要 `JQUANTS_API_KEY` |
+| 上市标的主表 | **JPX上市标的一览** | jpx.co.jp/markets/statistics-equities/misc/01.html | 每月更新；用于确认证券代码、市场板块、行业分类 |
+| 公司一手 | **公司IR页面** | 各公司官网 | 决算说明会资料、综合报告、中期经营计划、英文材料 |
+
+**日本市场披露口径（2024年4月起）**：法定季度报告制度已废止。年度法定披露以EDINET有价证券报告书为准，中期法定披露使用半期报告书；第一、第三季度及及时业绩信息主要核对TDnet决算短信。不得把“决算短信”误写成金融商品交易法下的“季度报告书”。
+
+项目工具：
+
+```bash
+# 指定提交日的EDINET文件列表
+python3 tools/japan_data.py edinet-list --date 2026-06-25 --sec-code 7203
+
+# 下载EDINET原始PDF / XBRL ZIP / CSV ZIP
+python3 tools/japan_data.py edinet-download --doc-id S100XXXX --format pdf --output /tmp/S100XXXX.pdf
+
+# J-Quants上市标的一览、日线、财务摘要（需安装官方客户端）
+python3 tools/japan_data.py jquants-master --code 72030
+python3 tools/japan_data.py jquants-prices --code 72030 --from-date 2026-01-01 --to-date 2026-06-30
+python3 tools/japan_data.py jquants-financials --code 72030
+```
+
 ---
 
 ## 执行规范
@@ -102,6 +129,9 @@ This skill is generated from `skills/financial-data.md` so Claude Code and Codex
 1. **未上市公司**（米哈游、莉莉丝等）：只有一手数据来源时，数据前标记 `[估计]`，不执行交叉验证
 2. **季度数据 vs 年度数据**：优先使用年度数据做交叉验证，季度数据部分来源可能有滞后
 3. **原始财报优先**：若两个来源均与原始财报（10-K/年报PDF）不符，以原始财报为准，标记来源错误
+4. **日本股披露分层**：EDINET用于法定披露，TDnet用于及时披露，两者不可互相替代；决算数字优先核对公司IR/TDnet决算短信，再用J-Quants摘要交叉验证
+5. **日本证券代码**：J-Quants v2 通常使用5位代码（传统4位代码后补`0`，例如丰田汽车`7203`→`72030`）；报告展示时保留交易所正式代码，并注明API查询代码
+6. **日本会计准则**：明确区分J-GAAP、IFRS和US-GAAP；营业利润、事业利润、核心营业利润等非统一口径指标不得直接横向比较
 
 ---
 
@@ -136,3 +166,6 @@ This skill is generated from `skills/financial-data.md` so Claude Code and Codex
 | 吉比特 | eastmoney.com（603444） | cninfo.com.cn |
 | Nintendo | macrotrends.net/stocks/charts/NTDOY | stockanalysis.com/stocks/ntdoy |
 | Capcom | macrotrends（CCOEY） | stockanalysis（CCOEY） |
+| Toyota / 丰田汽车 | EDINET / TDnet（7203） | J-Quants（72030）/ 公司IR |
+| Nintendo / 任天堂 | EDINET / TDnet（7974） | J-Quants（79740）/ 公司IR |
+| Sony Group / 索尼集团 | EDINET / TDnet（6758） | J-Quants（67580）/ 公司IR |

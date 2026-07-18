@@ -107,5 +107,8 @@ git push origin main
 
 - 市值必须手算校验：股价 × 总股本，与报告市值对比
 - 货币单位要明确（港币/人民币/美元），防止混淆
+- 日本股研究优先使用 EDINET（法定披露）+ TDnet/公司IR（及时披露）+ J-Quants（交叉验证），遵循 `docs/JAPAN_MARKET.md`
+- 日本公司必须区分 J-GAAP / IFRS / US-GAAP，并检查政策保有股、母子上市、日元敏感度、资本成本与PBR改善计划
+- 货币单位包含日元时要明确标注，注意“百万日元/亿日元”与“股/千股”的单位换算
 - PE/ROE等指标用 tools/financial_rigor.py 精确计算
 - 报告写完后主动询问是否推送到GitHub

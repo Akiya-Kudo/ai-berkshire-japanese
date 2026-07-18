@@ -3,6 +3,9 @@
 __pycache__/
 *.pyc
 .codex/
+.env
+.env.*
+!.env.example
 /tmp/
 logs/command-log.jsonl
 reports/美团/command-log.jsonl
