@@ -1,11 +1,18 @@
-# Security Policy
+# セキュリティポリシー
 
-## Supported Versions
+## サポート対象
 
-Only the latest stable release builds are supported with security patches.
+セキュリティ修正の対象は、原則としてこのリポジトリの最新状態です。
 
-## Reporting a Vulnerability
+## 脆弱性の報告
 
-If you identify a security vulnerability in the ai-berkshire framework (such as API credential leakage, prompt injection escapes, or execution exploits in agent tools), please do **not** open a public issue.
+API認証情報の漏えい、プロンプトインジェクションによる制御回避、エージェントが
+実行するツールの脆弱性などを発見した場合は、公開Issueを作成しないでください。
 
-Please report vulnerabilities privately by emailing the maintainers or using GitHub's private vulnerability reporting feature.
+この派生リポジトリのGitHub Private Vulnerability Reportingが利用できる場合は、
+そこからリポジトリ所有者へ報告してください。利用できない場合は、機密情報や
+実際の認証情報を含めず、公開しても安全な範囲で連絡方法を確認してください。
+
+脆弱性が派生元にも影響すると判断できる場合は、
+[派生元リポジトリ](https://github.com/xbtlin/ai-berkshire)のセキュリティポリシーも
+確認してください。

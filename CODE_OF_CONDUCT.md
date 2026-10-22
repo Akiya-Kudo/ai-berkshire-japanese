@@ -1,55 +1,34 @@
-# Contributor Covenant Code of Conduct
+# コントリビューター行動規範
 
-## Our Pledge
+## 私たちの誓約
 
-We as members, contributors, and leaders pledge to make participation in our
-community a harassment-free experience for everyone, regardless of age, body
-size, visible or invisible disability, ethnicity, sex characteristics, gender
-identity and expression, level of experience, education, socio-economic status,
-nationality, personal appearance, race, caste, color, religion, or sexual
-identity and orientation.
+参加者、コントリビューター、リポジトリ所有者は、年齢、身体的特徴、障害、民族、
+性別、性自認、経験、教育、社会経済的地位、国籍、外見、人種、カースト、肌の色、
+宗教、性的指向にかかわらず、誰もが嫌がらせを受けずに参加できる環境を維持します。
 
-We pledge to act and interact in ways that contribute to an open, welcoming,
-diverse, inclusive, and healthy community.
+開かれた、歓迎的で、多様性を尊重する健全なコミュニティにつながる言動を心がけます。
 
-## Our Standards
+## 望ましい行動
 
-Examples of behavior that contributes to a positive environment for our
-community include:
+- 他者への共感と思いやりを示す
+- 異なる意見、視点、経験を尊重する
+- 建設的なフィードバックを行い、誠実に受け止める
+- 誤りに責任を持ち、影響を受けた人に謝罪し、経験から学ぶ
+- 個人の都合だけでなく、コミュニティ全体にとって何が適切かを考える
 
-* Demonstrating empathy and kindness toward other people
-* Being respectful of differing opinions, viewpoints, and experiences
-* Giving and gracefully accepting constructive feedback
-* Accepting responsibility and apologizing to those affected by our mistakes,
-  and learning from the experience
-* Focusing on what is best for the overall community, not just for us as
-  individuals
+## 認められない行動
 
-Examples of unacceptable behavior include:
+- 性的な言葉や画像、望まれない性的関心や接触
+- 荒らし、侮辱、蔑視、個人攻撃、政治的攻撃
+- 公開または非公開の場での嫌がらせ
+- 明示的な許可なく、住所やメールアドレスなど他者の個人情報を公開すること
+- その他、専門的な場で不適切だと合理的に判断される行為
 
-* The use of sexualized language or imagery, and unwelcome sexual attention or
-  advances
-* Trolling, insulting or derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or email
-  address, without their explicit permission
-* Other conduct which could reasonably be considered inappropriate in a
-  professional setting
+## 適用と対応
 
-## Enforcement Responsibilities
+この行動規範は、リポジトリに関連するすべてのコミュニティ空間と、参加者が
+このプロジェクトを公式に代表する場に適用されます。
 
-Community leaders are responsible for clarifying and enforcing our standards of
-acceptable behavior and will take appropriate and fair corrective action in
-response to any behavior that they deem inappropriate, threatening, offensive,
-or harmful.
-
-## Scope
-
-This Code of Conduct applies within all community spaces, and also applies when
-an individual is officially representing the community in public spaces.
-
-## Reporting & Contact
-
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the repository owners. All complaints will be reviewed and investigated
-promptly and fairly.
+不適切、脅迫的、攻撃的または有害な行為に対し、リポジトリ所有者は状況に応じて
+公平な対応を行います。問題のある行為は、GitHubが提供するリポジトリ所有者への
+非公開の連絡手段を使用して報告してください。

@@ -1,5 +1,5 @@
 ---
-description: "AI Berkshire slash entry for 投资论文漂移检测：分清事实变化与措辞变化."
+description: "AI Berkshire slash entry for 投資仮説のドリフト検出：事実の変化と表現の変化を区別する."
 argument-hint: $ARGUMENTS
 ---
 

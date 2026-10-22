@@ -1,94 +1,65 @@
-# 贡献指南 / Contributing Guide
+# コントリビューションガイド
 
-中文 | [English](#english)
+AI Berkshire日本語ローカライズ版への貢献を歓迎します。変更を提案する前に、
+このリポジトリが原版の方法論と中国市場固有の内容を維持しながら、日本語化を
+段階的に進める派生版であることを確認してください。派生元とライセンスについては
+[`NOTICE.md`](NOTICE.md)と[`LICENSE`](LICENSE)を参照してください。
 
-感谢你对 AI Berkshire 的关注。这个项目起点是我个人的投资研究流程，开源出来是希望方法论对更多人有用。为了让维护可持续，请在提交 issue 或 PR 前花两分钟读完这份指南。
+## 歓迎する貢献
 
-## 欢迎的贡献
+- **日本語化の改善**：誤訳、訳抜け、不自然な表現、用語の不統一の修正
+- **Skillの不具合修正**：プロンプトの欠落、実行不能な手順、出力形式の問題の修正
+- **Skillの改善**：分析の厳密性、データ照合の信頼性、出力の有用性を高める変更
+- **ドキュメント改善**：誤字、無効なリンク、不明瞭な説明の修正
+- **互換性対応**：Claude CodeまたはCodexの仕様変更への対応
+- **本フレームワークで作成した研究レポート**：`reports/community/`以下への追加
+- **新しいSkillの提案**：既存Skillとの役割の違いと対象となる調査場面を示した提案
 
-- **Skill 的 bug 修复**：提示词错漏、流程跑不通、输出格式问题等。请在 PR 描述里说明：哪个 skill、什么场景下出的问题、修复后你实际跑过的结果。
-- **Skill 的改进**：让分析更严谨、数据交叉验证更可靠、输出更可用的改动。改动需要附带说明"为什么这样更好"，最好有改动前后的输出对比。
-- **文档改进**：README、docs/ 中的错别字、失效链接、表述不清的修正；英文版与中文版内容不同步的修正。
-- **兼容性适配**：Claude Code / Codex 新版本带来的适配问题。
-- **用本框架产出的研究报告**：欢迎提交到 `reports/community/` 子目录（按 `reports/community/[公司名]/` 组织）。要求：① 报告确实是用本仓库的 skill 跑出来的，并在文首注明所用 skill 和模型；② 附上免责声明（不构成投资建议）；③ 一个 PR 一份报告。质量明显不达标（如未用框架、纯手写观点、缺关键财务交叉验证）的会被关闭。
-- **新 Skill 提议**：请先开 issue 讨论，说明这个 skill 解决什么研究场景、和现有 18 个 skill 的边界是什么。直接提交大型新功能 PR 而没有事先讨论的，可能会被关闭——不是否定你的工作，而是方向没对齐时双方都浪费时间。
+中国市場固有の制度、税制、企業名、数値、情報源は、日本語化のみを目的とする変更では
+内容を改変しないでください。事実関係の訂正を伴う場合は、日本語化とは別の変更として、
+根拠となる一次資料または信頼できる情報源を提示してください。
 
-## 不接受的贡献
+## 対象外の変更
 
-- **修改 `reports/` 下已有的报告（`community/` 除外）、`实盘记录/`、`筛选公司/`**：这些是我个人的研究产出和交易记录，不接受外部修改。你自己的研究请提交到 `reports/community/`（见上），或在自己的仓库发布后在 issue 里分享链接。
-- **投资观点之争**：报告里的结论（比如某公司值不值得买）是方法论运行的结果，不接受以"我不同意这个结论"为由的修改。对方法论本身的质疑欢迎开 issue 讨论。
-- **纯样板文件类 PR**：由自动化工具批量生成、与项目实际需求无关的配置文件或治理文件。
-- **大规模格式化/重命名**：不改变实质内容、只产生大量 diff 噪音的改动。
+- 投資結論への賛否だけを理由とする既存レポートの書き換え
+- プロジェクトの実需と関係のない定型ファイルの追加
+- 内容を変えず、大量の差分だけを生む一括整形
+- 出典を示さない株価、時価総額、財務数値の修正
+- 原著作権表示またはMIT Licenseの削除・改変
 
-## 提交 PR 的基本要求
+## Pull Requestの基本要件
 
-1. 一个 PR 只做一件事，保持 diff 聚焦。
-2. 描述里写清楚：改了什么、为什么改、怎么验证的。涉及 skill 的改动，请附上你在 Claude Code 或 Codex 里实际运行的效果。
-3. 中文或英文均可。
-4. 改动 README.md 中影响内容的部分时，请同步更新 README_EN.md（反之亦然）；纯排版修正可以只改一边。
+1. 1つのPull Requestでは、1つの目的に絞ってください。
+2. 変更内容、変更理由、検証方法を説明してください。
+3. Skillを変更した場合は、関連する生成・整合性チェックを実行してください。
+4. 日本語化では、制度や分析上の意味が原文から変わっていないことを確認してください。
+5. 既存レポートの翻訳では、数値、日付、銘柄コード、URL、引用元を保持してください。
 
-## 提交 Issue
+`skills/*.md`はワークフローの正本です。変更後は次を実行します。
 
-请从三个 Issue 模板中选择对应类型提交（已关闭空白 issue）。**核心要求：任何观点都要附具体、可复现的例子**，否则无法核实，会被要求补充或直接关闭。
+```bash
+python3 scripts/sync-codex-skills.py
+python3 scripts/sync-codex-prompts.py
+```
 
-- **🐞 Skill 报错**：注明调用的 skill（确保标题与正文一致）、完整命令、报错信息、**使用的模型和客户端版本**。
-- **📉 数据错误**（股价/市值/财务数据）：给出具体标的、错误数值、**你认为的正确值和来源链接**，并说明是否涉及复权/送转/增发/汇率等口径。
-- **💡 改进建议**：给出**具体出处**（哪份报告、哪张表）和**期望的改进对比**（当前长这样 → 期望长这样），不接受只有抽象描述的建议。
-- **研究请求**（"帮我分析某某公司"）：本项目不接单。这套框架的意义就是让你自己跑出专业级研究——照着 README 的快速开始，用你自己的 AI 工具运行即可。
+## Issueの提出
 
-## 安全问题
+Issueテンプレートから該当する種類を選び、再現可能な情報を添えてください。
 
-发现 API 密钥泄露、提示注入等安全漏洞，请**不要**开公开 issue，按 [SECURITY.md](SECURITY.md) 的方式私下报告。
+- **Skillの不具合**：Skill名、実行内容、エラー、使用モデル、クライアントのバージョン
+- **データの誤り**：対象銘柄、誤っている値、正しいと考える値、情報源、会計上の前提
+- **翻訳の問題**：対象ファイルと箇所、現在の訳、提案する訳、必要に応じて原文
+- **改善提案**：対象箇所と、変更前後で何が改善されるか
 
-## 免责声明
+特定企業の調査依頼はIssueでは受け付けません。READMEのクイックスタートに従い、
+利用者自身のClaude CodeまたはCodex環境でSkillを実行してください。
 
-本项目的一切内容仅为研究方法论的展示，不构成投资建议。贡献者提交的内容同样默认遵循这一原则，请勿在贡献中加入荐股、收益承诺类内容。
+## セキュリティ
 
----
+APIキーの漏えい、プロンプトインジェクション、エージェント実行上の脆弱性は、
+公開Issueに記載しないでください。[`SECURITY.md`](SECURITY.md)の手順に従ってください。
 
-<a name="english"></a>
+## 免責事項
 
-# Contributing Guide (English)
-
-Thanks for your interest in AI Berkshire. This project grew out of my personal investment research workflow; it is open-sourced so the methodology can be useful to others. Please read this short guide before opening an issue or PR.
-
-## Welcome contributions
-
-- **Skill bug fixes** — broken prompts, workflow failures, output format issues. In the PR description, state which skill, how the problem occurs, and the actual output after your fix.
-- **Skill improvements** — changes that make the analysis more rigorous or the output more usable. Explain *why* it is better, ideally with a before/after comparison.
-- **Documentation fixes** — typos, dead links, unclear wording, and syncing the English README with the Chinese one.
-- **Compatibility fixes** for new versions of Claude Code / Codex.
-- **Research reports produced with this framework** — submit to the `reports/community/` subdirectory (organized as `reports/community/[company]/`). Requirements: (1) the report was actually generated with this repo's skills — state the skill and model used at the top; (2) include a disclaimer (not investment advice); (3) one report per PR. Reports that clearly miss the bar (framework not used, hand-written opinions only, missing financial cross-validation) will be closed.
-- **New skill proposals** — open an issue first to discuss the research scenario it addresses and how it differs from the existing 18 skills. Large unsolicited feature PRs may be closed to avoid wasted effort on both sides.
-
-## Out of scope
-
-- **Edits to existing reports under `reports/` (except `community/`), `实盘记录/` (live trading records), or `筛选公司/`** — these are my personal research output and trading records. Submit your own research to `reports/community/` (see above), or publish it in your own repo and share the link in an issue.
-- **Disagreements over investment conclusions** — report conclusions are outputs of the methodology; "I disagree with this call" is not a basis for a PR. Challenges to the methodology itself are welcome as issues.
-- **Boilerplate-only PRs** generated by automated tools without a concrete need in this project.
-- **Mass reformatting/renaming** that produces large diffs without substantive change.
-
-## PR basics
-
-1. One PR does one thing.
-2. Describe what changed, why, and how you verified it. For skill changes, include results from an actual run in Claude Code or Codex.
-3. Chinese or English are both fine.
-4. Substantive edits to README.md should be mirrored in README_EN.md (and vice versa).
-
-## Issues
-
-Please pick the matching Issue template (blank issues are disabled). **Core rule: every claim must come with a concrete, reproducible example**, otherwise it cannot be verified and will be asked for more detail or closed.
-
-- **🐞 Skill error**: state the skill invoked (make sure the title matches the body), the full command, the error message, and **the model and client version used**.
-- **📉 Data error** (price/market cap/financials): give the specific ticker, the wrong value, and **the value you believe is correct plus a source link**; note whether it involves split/bonus-issue/dilution/FX adjustments.
-- **💡 Suggestion**: give a **concrete location** (which report, which table) and a **before/after expectation**; abstract-only suggestions are not accepted.
-- **💬 Discussion / new skill proposal / other**: non-problem topics go here (no reproduction info required).
-- **Research requests** ("please analyze company X"): not accepted — the whole point of this framework is that you can run professional-grade research yourself. Follow the Quick Start in the README.
-
-## Security
-
-For vulnerabilities (API key leakage, prompt injection, etc.), please do **not** open a public issue — report privately as described in [SECURITY.md](SECURITY.md).
-
-## Disclaimer
-
-Nothing in this project constitutes investment advice. Contributions must follow the same principle — no stock tips or return promises.
+本プロジェクトの内容は教育・研究目的であり、投資助言ではありません。
+コントリビューションにも、根拠のない銘柄推奨や収益保証を含めないでください。

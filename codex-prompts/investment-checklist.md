@@ -1,5 +1,5 @@
 ---
-description: "AI Berkshire slash entry for 巴菲特价值投资买入前 Checklist."
+description: "AI Berkshire slash entry for バフェット式バリュー投資の購入前チェックリスト."
 argument-hint: $ARGUMENTS
 ---
 

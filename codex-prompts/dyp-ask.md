@@ -1,5 +1,5 @@
 ---
-description: "AI Berkshire slash entry for 段永平问答：以他的方式思考."
+description: "AI Berkshire slash entry for 段永平Q&A：彼の思考方法で考える."
 argument-hint: $ARGUMENTS
 ---
 
